@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EVERGREEN Reading 들어가기</title>
+<style>
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f8f1;color:#0F5E3C;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{padding:28px;max-width:520px}
+h1{font-size:28px;margin:0 0 14px}
+p{font-size:20px;line-height:1.6;margin:10px 0}
+a.btn,button{display:inline-block;margin-top:16px;padding:16px 28px;font-size:22px;font-weight:700;border:0;border-radius:14px;background:#0F5E3C;color:#fff;text-decoration:none;cursor:pointer}
+.sub{color:#555;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>EVERGREEN Reading</h1>
+<p id="msg">학원 컴퓨터를 찾고 있어요…</p>
+<p id="act"></p>
+<p class="sub" id="sub"></p>
+</main>
+<script>
+// 이 페이지는 학원 안에서만 쓰는 "입구"입니다. 학원 PC의 현재 주소(ip.json)를 읽고 그쪽으로 보냅니다.
+// 여기에는 학생 정보가 전혀 없습니다.
+(function () {
+  var KEY = 'eg_go_url';
+  var teacher = /[?&](t|teacher)\b/.test(location.search);
+  var OK = /^http:\/\/(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d{2,5})?$/;
+  function $(id) { return document.getElementById(id); }
+  function go(url) {
+    var to = url + (teacher ? '/teacher' : '/');
+    $('msg').textContent = '들어가는 중이에요…';
+    $('act').innerHTML = '';
+    var a = document.createElement('a'); a.className = 'btn'; a.href = to; a.textContent = '안 넘어가면 여기를 누르세요';
+    $('act').appendChild(a);
+    $('sub').textContent = '학원 와이파이에 연결되어 있어야 열립니다.';
+    location.replace(to);
+  }
+  function fail() {
+    var last = null; try { last = localStorage.getItem(KEY); } catch (e) {}
+    if (last && OK.test(last)) return go(last);
+    $('msg').textContent = '학원 컴퓨터 주소를 아직 찾지 못했어요.';
+    $('act').innerHTML = '';
+    var b = document.createElement('button'); b.textContent = '다시 해 보기'; b.onclick = function () { location.reload(); };
+    $('act').appendChild(b);
+    $('sub').textContent = '계속 안 되면 선생님께 말해 주세요.';
+  }
+  fetch('ip.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var url = d && typeof d.url === 'string' ? d.url.replace(/\/+$/, '') : '';
+    if (!OK.test(url)) return fail();
+    try { localStorage.setItem(KEY, url); } catch (e) {}
+    go(url);
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
