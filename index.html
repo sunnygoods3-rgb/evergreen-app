@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에버그린 원서 듣기</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F5E3C">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="원서 듣기">
 <style>
   :root{--g:#0F5E3C;--lime:#80B926;--org:#EA541F;--bg:#F5F8F2;--ink:#1d2a22;--mute:#5c6b61;--line:#dbe5d6}
   *{box-sizing:border-box}
@@ -109,6 +116,7 @@ fetch("books.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
     c.onclick=()=>{level=n;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));apply()};$("chips").appendChild(c)})}
   apply();
 }).catch(()=>{$("list").innerHTML='<div class="empty">목록을 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>'});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
