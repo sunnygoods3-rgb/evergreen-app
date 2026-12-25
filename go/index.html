@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F5E3C">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>EVERGREEN Reading 들어가기</title>
 <style>
 body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f8f1;color:#0F5E3C;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
@@ -27,6 +30,12 @@ a.btn,button{display:inline-block;margin-top:16px;padding:16px 28px;font-size:22
 (function () {
   var KEY = 'eg_go_url';
   var teacher = /[?&](t|teacher)\b/.test(location.search);
+  // ?install : 넘어가지 않고 멈춰서, 이 고정 주소를 홈 화면에 추가할 수 있게 한다(학원 PC 주소는 날마다 바뀔 수 있어 그 주소로 아이콘을 만들면 안 된다).
+  if (/[?&]install\b/.test(location.search)) {
+    document.getElementById('msg').textContent = '이 화면에서 홈 화면에 추가해 주세요.';
+    document.getElementById('sub').innerHTML = '크롬 오른쪽 위 <b>⋮</b> 를 누르고 <b>홈 화면에 추가</b>를 누르세요.<br>이렇게 만든 아이콘은 학원 컴퓨터 주소가 바뀌어도 계속 열립니다.';
+    return;
+  }
   var OK = /^http:\/\/(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d{2,5})?$/;
   function $(id) { return document.getElementById(id); }
   function go(url) {
